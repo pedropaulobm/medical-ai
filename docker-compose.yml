@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  medical-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medical-ai-assistant
+    ports:
+      - "8501:8501"
+    environment:
+      # Azure OpenAI Configuration
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION}
+      - AZURE_OPENAI_MINI_DEPLOYMENT=${AZURE_OPENAI_MINI_DEPLOYMENT}
+    env_file:
+      - .env
+    volumes:
+      # Mount app directory for development (hot reload)
+      - ./app:/app/app
+      # Mount streamlit config
+      - ./.streamlit:/app/.streamlit
+    restart: unless-stopped
+    networks:
+      - medical-ai-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  medical-ai-network:
+    driver: bridge
