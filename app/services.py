@@ -9,8 +9,8 @@ from pathlib import Path
 from openai import AzureOpenAI
 from openai.types.chat import ChatCompletion
 
-from app.config import AzureOpenAIConfig, AzureAudioConfig
-from app.models import MedicalNote, Vitals
+from config import AzureOpenAIConfig, AzureAudioConfig
+from models import MedicalNote, Vitals
 
 
 # Configure logging

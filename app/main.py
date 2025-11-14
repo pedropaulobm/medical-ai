@@ -7,11 +7,16 @@ from pathlib import Path
 import tempfile
 import traceback
 from typing import Optional
+import sys
+import os
 
-from app.config import AzureOpenAIConfig, AzureAudioConfig, AppConfig
-from app.services import AzureOpenAIService
-from app.models import MedicalNote
-from app.ui_components import (
+# Add the app directory to Python path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from config import AzureOpenAIConfig, AzureAudioConfig, AppConfig
+from services import AzureOpenAIService
+from models import MedicalNote
+from ui_components import (
     render_header,
     render_input_section,
     render_medical_note,

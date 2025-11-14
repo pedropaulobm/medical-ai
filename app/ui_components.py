@@ -5,8 +5,8 @@ import streamlit as st
 from typing import Tuple, Optional, Any
 import json
 
-from app.models import MedicalNote
-from app.config import AppConfig
+from models import MedicalNote
+from config import AppConfig
 
 
 def apply_custom_css():
